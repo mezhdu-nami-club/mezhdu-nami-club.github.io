@@ -1,12 +1,12 @@
 /* Anonymous attribution: source code and event name only. No test answers, result, IDs or contact data. */
 (function(w){
 'use strict';
-var sources={ig_stories:['instagram','stories','site'],ig_bio:['instagram','bio','site'],tg_lesson:['telegram','organic','free_lesson'],tg_post:['telegram','organic','post'],ig_dm_club:['instagram','dm','club'],mini_app:['telegram','mini_app','test'],direct:['direct','none','site']};
+var sources={ig_stories:['instagram','stories','site'],ig_bio:['instagram','bio','site'],tg_lesson:['telegram','organic','free_lesson'],tg_post:['telegram','organic','post'],ig_dm_club:['instagram','dm','club'],mini_app:['telegram','mini_app','test'],vk_post:['vk','organic','post'],youtube_desc:['youtube','organic','description'],direct:['direct','none','site']};
 var events={site_open:1,site_pay_click:1,site_test_click:1,site_channel_click:1,test_open:1,test_start:1,test_complete:1,test_channel_click:1};
 var key='lilia.source.v1', q=new URLSearchParams(w.location.search||''), app=w.Telegram&&w.Telegram.WebApp, start=app&&app.initDataUnsafe&&app.initDataUnsafe.start_param;
 function valid(x){return typeof x==='string'&&Object.prototype.hasOwnProperty.call(sources,x)?x:'';}
 var source=valid(start)||valid(q.get('src'))||valid(q.get('s'));
-if(!source){var u=q.get('utm_source'),m=q.get('utm_medium'),c=q.get('utm_content');source=u==='instagram'?(m==='stories'?'ig_stories':m==='bio'?'ig_bio':m==='dm'?'ig_dm_club':''):u==='telegram'?(m==='mini_app'?'mini_app':c==='free_lesson'?'tg_lesson':'tg_post'):'';}
+if(!source){var u=q.get('utm_source'),m=q.get('utm_medium'),c=q.get('utm_content');source=u==='instagram'?(m==='stories'?'ig_stories':m==='bio'?'ig_bio':m==='dm'?'ig_dm_club':''):u==='telegram'?(m==='mini_app'?'mini_app':c==='free_lesson'?'tg_lesson':'tg_post'):u==='vk'?'vk_post':u==='youtube'?'youtube_desc':'';}
 if(!source){try{source=valid(w.sessionStorage.getItem(key));}catch(e){}}
 source=source||(app&&app.initData?'mini_app':'direct');
 try{w.sessionStorage.setItem(key,source);}catch(e){}
