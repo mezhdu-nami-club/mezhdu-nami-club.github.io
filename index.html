@@ -850,5 +850,24 @@ const CONFIG = {
   }
 })();
 </script>
+<script src="attribution-config.js?v=1"></script>
+<script src="attribution.js?v=1"></script>
+<script>
+(function(){
+  var tracker=window.LiliaAttribution;
+  if(!tracker)return;
+  tracker.emit('site_open');
+  document.querySelectorAll('a[href^="https://florise-web.github.io/lilia-test/"]').forEach(function(a){
+    a.href=tracker.tagUrl(a.href);
+    a.addEventListener('click',function(){tracker.emit('site_test_click');});
+  });
+  document.querySelectorAll('[data-cta="join"]').forEach(function(a){
+    a.addEventListener('click',function(){if(a.href==='https://t.me/tribute/app?startapp=s1f7J')tracker.emit('site_pay_click');});
+  });
+  document.querySelectorAll('[data-link="channel"]').forEach(function(a){
+    a.addEventListener('click',function(){tracker.emit('site_channel_click');});
+  });
+})();
+</script>
 </body>
 </html>
